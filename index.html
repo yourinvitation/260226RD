@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Wedding of Rizki & Dewi</title>
+<!-- DESKRIPSI & SEO -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.">
+<meta name="keywords" content="Wedding Invitation, Rizki & Dewi">
+<meta name="author" content="Invitation">
+
+<!-- OPEN GRAPH (Social Preview) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="The Wedding of Rizki & Dewi">
+<meta property="og:title" content="The Wedding of Rizki & Dewi">
+<meta property="og:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.">
+<meta property="og:url" content="https://the-wedding-of-rizki-and-dewi.netlify.app">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* === RESET DASAR === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === BODY & BACKGROUND === */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f4ed; /* <-- ganti warna yang diinginkan */
+  font-family: 'EB Garamond', serif;
+  color: #5c3b2f;
+  overflow-x: hidden;
+}
+
+/* === SEMUA SECTION === */
+section {
+  width: 100%;
+  min-height: 100svh; /* ✅ penuh sesuai tinggi device */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  opacity: 1;
+  background: rgba(0, 0, 0, 0);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+/* Transisi section */
+section {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95); /* awal: sedikit turun & mengecil */
+  transition: opacity 2s ease, transform 0.8s ease;
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1); /* normal posisi & ukuran */
+}
+
+/* === COVER & OPEN === */
+#cover, #open {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#cover img, #open img {
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+
+/* === COVER OVERLAY === */
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* ⬅️ CENTER VERTIKAL */
+  align-items: center;
+  text-align: center;
+  color: #5c3b2f;
+  padding: clamp(15px, 3vw, 25px);
+  padding-bottom: 0;       /* ⬅️ MATIKAN DORONGAN KE BAWAH */
+}
+
+/* === COVER CONTENT === */
+.cover-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* ⬅️ DITAMBAH DI SINI */
+}
+
+/* Teks tamu */
+.invitation-text h4 {
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  margin-bottom: 0.3dvh;
+}
+.invitation-text h2 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 600;
+}
+
+/* Tombol buka undangan */
+.open-btn {
+  margin-top: clamp(10px, 2vh, 15px);
+  background: #5c3b2f;
+  color: #f8f4ed;
+  border: none;
+  padding: 7px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.open-btn:hover {
+  background: #5c3b2f;
+}
+.open-btn:hover { background: #5c3b2f; }
+
+/* === OPEN SECTION === */
+:root {
+  --open-bottom: 125px;
+}
+.open-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  color: #5c3b2f;
+  padding: clamp(15px, 3vw, 25px);
+  padding-bottom: calc(13dvh + env(safe-area-inset-bottom));
+}
+
+/* === MUSIK CONTROL === */
+#musicControl {
+  position: fixed;
+  right: 18px;
+  bottom: calc(8dvh + env(safe-area-inset-bottom));
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5c3b2f, #5c3b2f);
+  color: #f8f4ed;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  box-shadow: 0 4px 10px ;
+  transition: transform 0.3s, background 0.3s;
+}
+#musicControl svg { width: 10px; height: 10px; fill: #f8f4ed; }
+#musicControl.playing { animation: spin 4s linear infinite; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* === ANIMASI COVER HALUS === */
+#cover {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@keyframes coverFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== SECTION EVENT 2 (DENAH LOKASI) ====== */
+#g2b {
+  position: relative;
+  width: 100%;
+  min-height: 100svh; /* ✅ gunakan unit viewport paling modern */
+  overflow: hidden;
+}
+
+/* Gambar latar otomatis full dan adaptif */
+#g2b img {
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bungkus konten utama */
+.event2-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* TEKS JUDUL ATAS */
+.event2-text {
+  position: absolute;
+  top: 10dvh; /* ✅ otomatis turun sesuai tinggi layar */
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #333;
+  z-index: 10;
+}
+
+.event2-text h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 3vw, 2.3rem); /* ✅ adaptif ukuran huruf */
+  margin-bottom: 4px;
+}
+
+.event2-text p {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  letter-spacing: 1px;
+  color: #5c3b2f;
+}
+
+/* MAP OVERLAY */
+.map-overlay {
+  position: absolute;
+  top: 50dvh; /* 💫 otomatis tengah visual layar */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #5c3b2f;
+  padding: clamp(6px, 1vw, 10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px;
+  width: min(90%, 340px);
+  z-index: 9;
+}
+
+/* TOMBOL LOKASI */
+.location-overlay {
+  position: absolute;
+  bottom: calc(7dvh + env(safe-area-inset-bottom)); /* ✅ adaptif + aman utk HP notch */
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+.location-btn {
+  display: inline-block;
+  background: #5c3b2f;
+  color: #f8f4ed;
+  padding: 6px 30px; /* lebih besar */
+  font-size: 15px;                  /* tambah ukuran teks */
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: 'Eb Garamond', sans-serif;
+  box-shadow: 0 4px 20px;
+  transition: all 0.25s ease;
+  animation: pulse 2s infinite;
+}
+
+.location-btn:hover {
+  background: #5c3b2f;
+  color: #f8f4ed;
+}
+
+/* animasi tombol */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0}
+  70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(51,51,51,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(51,51,51,0); }
+}
+
+/* CSS khusus untuk image page baru */
+#g4a img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: unset !important;
+  display: block !important;
+}
+
+#g4a {
+  min-height: auto; /* jangan paksa 100svh */
+  height: auto;
+}
+
+/* ===================== 💐 WISH SECTION (RSVP) ===================== */
+#g5 {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Gambar latar */
+#g5 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Overlay form */
+/* Overlay form naik ke atas */
+.wish-overlay {
+  position: absolute;
+  top: 2%;                 /* biar nempel paling atas */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;  /* vertikal di atas */
+  align-items: center;          /* horizontal tetap di tengah */
+  width: 90%;
+  max-width: 480px;
+  z-index: 10;
+  padding: 0;
+}
+
+/* Form utama */
+.rsvp-box {
+  background: none;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  color: #5c3b2f;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 0;       /* hapus dorongan ke bawah */
+  max-height: none;    /* tinggi fleksibel */
+  overflow: visible;   /* biar form tidak terpotong */
+}
+.rsvp-box textarea {
+  resize: none; /* mencegah user resize */
+}
+
+.rsvp-box h2 {
+  font-family: 'EB Garamond', serif; /* ganti font */
+  font-size: 14px; /* ukuran px yang kamu mau */
+  text-align: center;
+  color: #5c3b2f;
+  margin-bottom: 20px;
+}
+
+/* Input form */
+.rsvp-box input,
+.rsvp-box select,
+.rsvp-box textarea {
+  width: 100%;
+  padding: clamp(10px, 1.8vh, 12px);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  background: rgba(255,255,255,0.85);
+  color: #5c3b2f;
+  box-sizing: border-box;
+}
+
+/* Tombol kirim */
+.rsvp-box button {
+  width: 100%;
+  padding: clamp(10px, 2vh, 12px);
+  background: #5c3b2f;
+  border: none;
+  border-radius: 8px;
+  color: #f8f4ed;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.rsvp-box button:hover { background: #5c3b2f; }
+
+/* Pesan status */
+#message {
+  margin-top: 10px;
+  text-align: center;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+
+/* Daftar ucapan */
+.messages-box {
+  height: calc(100vh - 420px); /* penuh sampai bawah */
+  overflow-y: auto;             /* scroll otomatis kalau isi lebih banyak */
+  background: #f8f4ed;
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: none;             /* hilangkan shadow */
+  backdrop-filter: none;        /* hapus blur */
+}
+
+.messages-box::-webkit-scrollbar { width: 6px; }
+.messages-box::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.5);
+  border-radius: 6px;
+}
+.messages-box h3 {
+  font-family: 'Eb Garamond', cursive;
+  font-size: clamp(1.7rem, 4vw, 1.9rem);
+  color: #5c3b2f;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 2px 10px;
+}
+
+/* Item ucapan */
+.ucapan-item {
+  position: relative;
+  background: #f8f4ed;
+  border-radius: 12px;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+}
+.ucapan-item:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+.ucapan-item::before {
+  content: "💬";
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+}
+.ucapan-item p:first-child {
+  font-weight: 600;
+  color: #5c3b2f;
+  font-size: 1rem;
+}
+.ucapan-item p:last-child {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #5c3b2f;
+  line-height: 1.5;
+  border-left: 3px solid #5c3b2f;
+  padding-left: 10px;
+}
+
+/* Terima kasih */
+.thankyou-text {
+  margin-top: 1.8rem;
+  text-align: center;
+}
+.thankyou-text p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: #5c3b2f;
+  margin-bottom: 0.3rem;
+}
+.thankyou-text h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: #5c3b2f;
+  margin: 0;
+}
+/* ===================== 🌿 RSVP FONT EB Garamond ===================== */
+.rsvp-box h2,
+.ucapan-item p,
+.thankyou-text p,
+.thankyou-text h3,
+.messages-box h3 {  /* ini ditambah */
+  font-family: 'EB Garamond', serif !important;
+  color: #5c3b2f;       /* optional, biar jelas di image */
+}
+/* Gambar full di semua section kecuali #g4a */
+section:not(#g4a) img {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+  margin: 0;
+}
+  /* FORCE ALL TEXT TO EB GARAMOND */
+  * {
+    font-family: 'EB Garamond', serif;
+  }
+  
+ /* ===== COVER INVITE WRAPPER ===== */
+
+  .invite-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 410px;
+  }
+  
+  .invite-text {
+    text-align: center;
+  }
+  
+  .dear-text {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+  
+  .guest-name {
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+  } 
+  
+/* Style terbaru untuk judul Ucapan & Doa */
+.messages-box h3 {
+  font-family: 'EB Garamond', serif !important; /* pakai EB Garamond */
+  font-size: 16px !important;                  /* ukuran fix dalam px */
+  color: #5c3b2f !important;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: none;                            /* optional, hapus shadow */
+}
+</style>
+</style>
+</head>
+<body>
+
+<!-- Musik -->
+<button id="musicControl" aria-label="Play or Pause Music">
+  <svg id="musicIcon" viewBox="0 0 64 64" aria-hidden="true"><polygon points="16,12 56,32 16,52"/></svg>
+</button>
+
+<!-- COVER -->
+<section id="cover">
+  <img src="cover.jpg" alt="Cover" loading="lazy">
+
+  <div class="cover-overlay" id="coverOverlay">
+<div class="cover-content">
+  <div class="invite-wrapper">
+    <div class="invite-text">
+      <div class="dear-text">Dear,</div>
+      <div id="guestName" class="guest-name">Tamu Undangan</div>
+    </div>
+
+    <button class="open-btn" onclick="openInvitation()">OPEN INVITATION</button>
+  </div>
+  </div>
+</section>
+
+<!-- SECTION OPEN -->
+<section id="open" class="hidden">
+  <img src="open.jpg" alt="Open Section" loading="lazy">
+  <div class="open-overlay">
+  </div>
+</section>
+
+<!-- EVENT 2 (DENAH LOKASI) -->
+<section id="g2b" class="hidden">
+  <div class="event2-wrapper">
+    <img src="event2.jpg" alt="Event" loading="lazy">
+    
+    <!-- Tombol lokasi -->
+    <div class="location-overlay">
+      <a href="https://maps.app.goo.gl/TBkg1EjvB9w4ixoL9?g_st=ic" target="_blank" class="location-btn">
+        Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="g4" class="hidden">
+  <img src="wedding gift.jpg" alt="Wedding Gift" loading="lazy">
+</section>
+
+<section id="g4a" class="hidden">
+  <img src="newpage.jpg" alt="Intro Page" loading="lazy">
+</section>
+
+<!-- Tambahkan link font di <head> -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<section id="g5" class="hidden">
+  <img src="wish.jpg" alt="Wish" loading="lazy">
+  <div class="wish-overlay">
+    <div class="rsvp-box">
+
+      <form id="rsvpForm">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+
+        <label for="kehadiran">Kehadiran</label>
+        <select id="kehadiran" required>
+          <option value="">Pilih salah satu</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+
+        <label for="ucapan">Ucapan Doa</label>
+        <textarea id="ucapan" rows="3" placeholder="Tulis ucapan atau doa..."></textarea>
+
+        <button type="submit">Kirim</button>
+        <div id="message"></div>
+      </form>
+
+      <!-- Daftar ucapan tamu -->
+      <div class="messages-box">
+        <h3>Ucapan & Doa</h3>
+        <div id="messagesList" class="scroll-area"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION PENUTUP -->
+<section id="g6" class="hidden">
+  <img src="penutup.jpg" alt="Penutup" loading="lazy">
+</section>
+
+<audio id="music" loop>
+  <source src="perang telah usai.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("loaded");
+});
+
+// Nama undangan
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("to");
+if(guest){document.getElementById("guestName").innerText = guest;}
+
+// === MUSIK ===
+const music = document.getElementById("music");
+const musicControl = document.getElementById("musicControl");
+const musicIcon = document.getElementById("musicIcon");
+const openButton = document.getElementById("openButton"); // tombol buka undangan (opsional)
+
+// --- Fungsi play / pause ---
+function playMusic() {
+  if (!music.paused) return; // kalau udah main, skip
+  music.play().then(() => {
+    musicControl.classList.add("playing");
+    musicIcon.innerHTML =
+      '<rect x="16" y="12" width="10" height="40"/><rect x="38" y="12" width="10" height="40"/>';
+    removeListeners();
+  }).catch((err) => {
+    console.log("Autoplay diblokir:", err);
+  });
+}
+
+function pauseMusic() {
+  music.pause();
+  musicControl.classList.remove("playing");
+  musicIcon.innerHTML = '<polygon points="16,12 56,32 16,52"></polygon>';
+}
+
+// --- Klik ikon musik manual ---
+musicControl.addEventListener("click", () => {
+  music.paused ? playMusic() : pauseMusic();
+});
+
+// --- Klik tombol buka undangan (kalau ada) ---
+if (openButton) {
+  openButton.addEventListener("click", () => {
+    playMusic();
+  });
+}
+
+// --- Fungsi interaksi pertama: scroll atau klik ---
+function triggerFirstPlay() {
+  playMusic();
+}
+
+// --- Listener: play musik saat user scroll atau klik pertama kali ---
+const firstPlayEvents = ["scroll", "click", "mousemove", "keydown"];
+firstPlayEvents.forEach(evt => {
+  document.addEventListener(evt, triggerFirstPlay, { once: true });
+});
+
+// --- Bersihkan listener setelah musik jalan ---
+function removeListeners() {
+  firstPlayEvents.forEach(evt => {
+    document.removeEventListener(evt, triggerFirstPlay);
+  });
+}
+
+// --- Tampilkan ikon musik setelah halaman siap ---
+document.addEventListener("DOMContentLoaded", () => {
+  // Tampilkan tombol musik lebih cepat
+  const musicControl = document.getElementById("musicControl");
+  if (musicControl) {
+    musicControl.style.display = "flex";
+    musicControl.style.opacity = "0";
+    musicControl.style.transition = "opacity 0.6s ease";
+    setTimeout(() => (musicControl.style.opacity = "1"), 200);
+  }
+});
+
+// Buka undangan
+function openInvitation(){
+  const coverSection = document.getElementById("cover");
+  coverSection.remove();
+  playMusic();
+  const sections = document.querySelectorAll("section");
+  sections.forEach((sec, i) => {
+    sec.classList.remove("hidden");
+    sec.style.transitionDelay = `${i * 0.3}s`; 
+  });
+  scrollToSection("open");
+}
+
+// Navbar aktif sesuai section
+const sections = document.querySelectorAll("section");
+const observerOptions = { root: null, rootMargin: "0px", threshold: 0.5 };
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    const id = entry.target.id;
+    const btn = document.querySelector(`.side-controls button[onclick*="${id}"]`);
+    if(btn){
+      if(entry.isIntersecting){btn.classList.add("active");} 
+      else {btn.classList.remove("active");}
+    }
+  });
+}, observerOptions);
+sections.forEach(section=>{
+  if(section.id !== "cover"){ observer.observe(section); }
+});
+
+// Fade & zoom effect saat scroll
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.classList.remove('hidden');
+    }
+    // ❌ Jangan pakai else kalau mau dia tetap tampil
+    // supaya setelah muncul, tidak hilang lagi
+  });
+}, { threshold: 0.3 });
+
+sections.forEach((section, index) => {
+  if (section.id !== "cover") {
+    section.style.transitionDelay = `${index * 1}s`; // delay tiap section 0.2s
+    fadeObserver.observe(section);
+  }
+});
+document.addEventListener("DOMContentLoaded", () => {
+  const slider = document.getElementById("gallerySlider");
+  const slides = slider.querySelectorAll("img");
+  const thumbs = document.querySelectorAll("#thumbnailRow img");
+  const btnLeft = document.getElementById("btnLeft");
+  const btnRight = document.getElementById("btnRight");
+  let currentIndex = 0;
+  let autoSlideInterval;
+
+  function showSlide(index) {
+    if (index < 0) index = slides.length - 1;
+    if (index >= slides.length) index = 0;
+    currentIndex = index;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+    thumbs.forEach((t, i) => t.classList.toggle("active", i === index));
+  }
+
+  function nextSlide() {
+    showSlide(currentIndex + 1);
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide(); // supaya gak dobel interval
+    autoSlideInterval = setInterval(nextSlide, 4000); // ganti tiap 4 detik
+  }
+
+  function stopAutoSlide() {
+    clearInterval(autoSlideInterval);
+  }
+
+  // kontrol manual
+  btnLeft.onclick = () => {
+    showSlide(currentIndex - 1);
+    startAutoSlide(); // reset timer biar gak langsung loncat
+  };
+  btnRight.onclick = () => {
+    showSlide(currentIndex + 1);
+    startAutoSlide();
+  };
+  thumbs.forEach((thumb, i) => {
+    thumb.onclick = () => {
+      showSlide(i);
+      startAutoSlide();
+    };
+  });
+
+  showSlide(0);
+  startAutoSlide(); // mulai otomatis
+});
+/* ==========================
+   KONFIGURASI UMUM
+   ========================== */
+const DEFAULT_SHEET_ID = "1HFfK6Cyd0LlTe2rWSjAxob84_Fz2Wam8tXBhTtSqtYU"; // default spreadsheet kamu
+const DEFAULT_SHEET_NAME = ""; // kosong = ambil sheet pertama
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxobRzIAGTzuGpJpsK8T-HVNqaNqub1no-gsQnXcDDZAExZfYHwUEvlMcldNumC8h0jig/exec"; // ganti dgn URL Apps Script universal kamu
+
+// 🔹 Ambil sheetId & sheetName dari URL (kalau ada)
+const urlParams = new URLSearchParams(window.location.search);
+const SHEET_ID = urlParams.get("sheetId") || DEFAULT_SHEET_ID;
+const SHEET_NAME = urlParams.get("sheetName") || DEFAULT_SHEET_NAME;
+
+// ==========================
+// FORM RSVP
+// ==========================
+const form = document.getElementById("rsvpForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const kehadiran = document.getElementById("kehadiran").value;
+  const ucapan = document.getElementById("ucapan").value.trim();
+
+  if (!nama || !kehadiran) {
+    message.textContent = "Nama & Kehadiran wajib diisi!";
+    message.style.color = "#ffb3b3";
+    return;
+  }
+
+  message.textContent = "Mengirim data...";
+  message.style.color = "#333";
+
+  const formData = new FormData();
+  formData.append("sheetId", SHEET_ID);
+  if (SHEET_NAME) formData.append("sheetName", SHEET_NAME);
+  formData.append("nama", nama);
+  formData.append("kehadiran", kehadiran);
+  formData.append("ucapan", ucapan);
+
+  fetch(SCRIPT_URL, { method: "POST", body: formData })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        message.textContent = "✅ Data berhasil dikirim!";
+        message.style.color = "#90ee90";
+        form.reset();
+        loadRSVP();
+      } else {
+        throw new Error(data.message || "Gagal simpan data");
+      }
+    })
+    .catch((err) => {
+      console.error("❌ Error:", err);
+      message.textContent = "Gagal kirim ke spreadsheet.";
+      message.style.color = "#ffb3b3";
+    });
+});
+
+// ==========================
+// AMBIL & TAMPILKAN UCAPAN
+// ==========================
+function loadRSVP() {
+  const params = new URLSearchParams({ sheetId: SHEET_ID });
+  if (SHEET_NAME) params.append("sheetName", SHEET_NAME);
+
+  fetch(`${SCRIPT_URL}?${params.toString()}`)
+    .then(res => res.json())
+    .then(data => {
+      const list = document.getElementById("messagesList");
+
+      const latestData = data.slice(-20).reverse();
+      list.innerHTML = "";
+
+      const totalUcapan = data.length;
+      const tampil = latestData.length;
+      const info = document.createElement("p");
+      info.textContent = `Menampilkan ${tampil} dari total ${totalUcapan} ucapan`;
+      info.style.textAlign = "center";
+      info.style.fontSize = "0.9rem";
+      info.style.marginBottom = "10px";
+      info.style.color = "#7a5f46";
+      list.appendChild(info);
+
+      latestData.forEach((r, i) => {
+        const div = document.createElement("div");
+        div.classList.add("ucapan-item");
+        div.style.opacity = 0;
+        div.innerHTML = `
+          <p><strong>${r.nama}</strong> (${r.kehadiran})</p>
+          <p>${r.ucapan || ""}</p>
+        `;
+        list.appendChild(div);
+        setTimeout(() => (div.style.opacity = 1), 40 * i);
+      });
+    })
+    .catch(err => console.error("Gagal ambil data:", err));
+}
+
+// Jalankan otomatis saat halaman dibuka
+document.addEventListener("DOMContentLoaded", () => {
+  loadRSVP();
+  setInterval(loadRSVP, 5000);
+});
+</script>
+</body>
+</html>
